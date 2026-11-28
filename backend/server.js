@@ -5,7 +5,8 @@ const express = require('express');
 const cors = require('cors');
 const connectDB = require('./config/db');
 
-const authRoutes = require('./routes/authRoutes');
+// const authRoutes = require('./routes/authRoutes');
+const authRoutes = require('./Route/authroute');
 
 const app = express();
 
@@ -16,6 +17,7 @@ app.use(express.json());
 connectDB();
 
 // Authentication routes
+// app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/auth', authRoutes);
 
 app.get('/', (req, res) => {

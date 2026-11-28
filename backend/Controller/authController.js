@@ -29,7 +29,7 @@ const register = async (req, res) => {
     } = req.body
  
     // Check required fields
-    if (!name || !email || !password || !password_confirmation||  role) {
+    if (!name || !email || !password || !password_confirmation||  !role) {
       return res.status(400).json({
         success: false,
         message: 'All fields are required'
@@ -88,6 +88,7 @@ if(!allowedRoles.includes(role)){
       role
     })
 
+    
     // Generate token
     const token = generateToken(user)
 
@@ -95,12 +96,7 @@ if(!allowedRoles.includes(role)){
       success: true,
       message: 'Account created successfully',
       token,
-      user: {
-        id: user._id,
-        name: user.name,
-        email: user.email,
-        role: user.role
-      }
+      user: user
     })
 
   } catch (error) {
@@ -116,9 +112,9 @@ if(!allowedRoles.includes(role)){
 // LOGIN
 const login = async (req, res) => {
   try {
-    const { email, password } = req.body
+    const { email, password,role } = req.body
 
-    if (!email || !password) {
+    if (!email || !password ||!role) {
       return res.status(400).json({
         success: false,
         message: 'Email and password are required'
@@ -149,6 +145,12 @@ const login = async (req, res) => {
         message: 'Invalid email or password'
       })
     }
+     if (user.role !== role) {
+      return res.status(403).json({
+        success: false,
+        message: 'Your selected role does not match your account'
+      });
+    }
 
     // Generate token
     const token = generateToken(user)
@@ -157,12 +159,7 @@ const login = async (req, res) => {
       success: true,
       message: 'Login successful',
       token,
-      user: {
-        id: user._id,
-        name: user.name,
-        email: user.email,
-        role: user.role
-      }
+      user: user
     })
 
   } catch (error) {

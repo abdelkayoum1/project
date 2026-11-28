@@ -1,12 +1,17 @@
 
 const mongoose = require('mongoose')
 
-import mongoose from 'mongoose'
   const connexion=async()=>{
-
-  await mongoose.connect(process.env.MONGO_URI).then(()=>{console.log("mongoose connect")}).catch((error)=>{
+try {
+ const conn=  await mongoose.connect(process.env.MONGODB_URI);
+    console.log('MongoDB connected!');
+    console.log('Database name:', conn.connection.name);
+    console.log('Host:', conn.connection.host);
+} catch (error) {
     console.log("error",error)
+}
+ 
   
-})
+
   }
 module.exports = connexion
