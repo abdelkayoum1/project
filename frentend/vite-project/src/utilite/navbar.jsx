@@ -1,42 +1,131 @@
-import React from 'react'
+
+import React, { useState } from 'react';
 import '../index.css';
-import Typography  from '@mui/material/Typography';
-import { Link,NavLink } from 'react-router-dom';
+import '../utilite/navbar.css'
+import Typography from '@mui/material/Typography';
+import Drawer from '@mui/material/Drawer';
+import IconButton from '@mui/material/IconButton';
+
+import { Link, NavLink } from 'react-router-dom';
+
 import Imge from '../images/Logo EduNova avec livre et école.png';
-import '../index.css'
+
 const Navbar = () => {
+  const [open, setOpen] = useState(false);
+
+  const closeDrawer = () => setOpen(false);
+
+  const links = [
+    { title: 'Dashboard', path: '/dashboard' },
+    { title: 'Projects', path: '/allproject' },
+    { title: 'Tasks', path: '/projects/:id' },
+    { title: 'Meetings', path: '/mettings' },
+    { title: 'Reports', path: '/reports' },
+  ];
+
   return (
-    <div  className='navbar' >
-        <Typography  >Collabspace</Typography>
+    <>
+      <div className="navbar">
 
-        <div className="dash" style={{width:"500px",height:"40px",cursor:'pointer',alignItems:'center',borderRadius:'30px',padding:'10px', background:'#ecebeb', display:'flex',justifyContent:"space-between",gap:'10px'}}>
-             <NavLink to='/dashboard' className='nav-link'>Dashboard</NavLink>
-              <NavLink  to='/allproject' className='nav-link' >project </NavLink>
-               <NavLink  to='/projects/:id' className='nav-link' >Tasks</NavLink>
-                <NavLink  to='/mettings' className='nav-link' >Meetings</NavLink>
-                 <NavLink to='/reports' className='nav-link' >Reports</NavLink>
+        {/* Logo */}
+        <Typography className="navbar-logo">
+          Collabspace
+        </Typography>
+
+        {/* Desktop Navigation */}
+        <div className="dash">
+          {links.map((link) => (
+            <NavLink
+              key={link.title}
+              to={link.path}
+              className="nav-link"
+            >
+              {link.title}
+            </NavLink>
+          ))}
         </div>
 
-        <div className="search" style={{background:'white' , border: '1px solid #e5e7eb'}} >
-            
-              <i  style={{fontSize:'10px'}} className="fa-solid fa-magnifying-glass"></i>
-            <input  style={{border:'none',outline:'none'}} type="text" placeholder='search'/>
-          
+        {/* Search */}
+        <div className="search">
+          <i className="fa-solid fa-magnifying-glass"></i>
+          <input type="text" placeholder="Search" />
         </div>
-        <Link to='/prefile'  style={{textDecoration:'none'}}>
-<div className="prefile"  style={{gap:'10px'}}>
-        <div className="photo"  >
-                <Typography  style={{textAlign:'end',color:'black',fontWeight:'bold'}}>Abdelkayoum</Typography>
-                    <Typography  style={{textAlign:'end',color:'grey'}}>Ui/UX</Typography>
-                     
-        </div>
-       <div className="img"  style={{background:'orange',cursor:'pointer',position:'absolute',right:'10px',top:'5px',width:"40px",height:"40px",borderRadius:'100px'}}>
-         <img src={Imge} style={{position:'absolute',top:'5px'}}  width= "40px"alt="" />
-       </div>
-       </div>
-       </Link>
-    </div>
-  )
-}
 
-export default Navbar
+        {/* Profile */}
+        <Link to="/prefile" className="profile-link">
+          <div className="photo">
+            <Typography>Abdelkayoum</Typography>
+            <Typography>UI/UX</Typography>
+          </div>
+
+          <div className="img">
+            <img src={Imge} alt="Profile" />
+          </div>
+        </Link>
+
+        {/* Mobile Menu Button */}
+        <IconButton
+          className="menu-button"
+          onClick={() => setOpen(true)}
+          aria-label="Open menu"
+        >
+          <i className="fa-solid fa-bars"></i>
+        </IconButton>
+
+      </div>
+
+      {/* Mobile Drawer */}
+      <Drawer
+        anchor="right"
+        open={open}
+        onClose={closeDrawer}
+        className="mobile-drawer"
+      >
+        <div className="drawer-content">
+
+          <div className="drawer-header">
+            <Typography className="drawer-logo">
+              Collabspace
+            </Typography>
+
+            <IconButton onClick={closeDrawer}>
+              <i className="fa-solid fa-xmark"></i>
+            </IconButton>
+          </div>
+
+          <div className="drawer-profile">
+            <img src={Imge} alt="Profile" />
+            <div>
+              <Typography>Abdelkayoum</Typography>
+              <Typography>UI/UX</Typography>
+            </div>
+          </div>
+
+          <div className="drawer-links">
+            {links.map((link) => (
+              <NavLink
+                key={link.title}
+                to={link.path}
+                className="drawer-link"
+                onClick={closeDrawer}
+              >
+                {link.title}
+              </NavLink>
+            ))}
+          </div>
+
+          <Link
+            to="/prefile"
+            className="drawer-profile-link"
+            onClick={closeDrawer}
+          >
+            My Profile
+          </Link>
+
+        </div>
+      </Drawer>
+    </>
+  );
+};
+
+export default Navbar;
